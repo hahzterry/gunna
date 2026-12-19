@@ -1,3 +1,4 @@
+import { touchPreferred } from './touch-input.js'
 import { ReplayActor } from './replay-actor.js'
 import { ReplayCamera } from './replay-camera.js'
 import { inkBurst, inkCharge, inkPulse } from './breaker.js'
@@ -344,10 +345,10 @@ export class View {
 
   resize(settings) {
     const w = innerWidth,h = innerHeight
-    const auto = this.software ? 'low' : matchMedia('(pointer:coarse)').matches ? 'medium' : 'high'
+    const auto = this.software ? 'low' : touchPreferred() ? 'low' : 'high'
     const q = this.quality = settings.quality === 'auto' ? auto : settings.quality
     const area = this.software && settings.quality === 'auto' ? 780000 :
-      {low:1250000, medium:1900000, high:3200000}[q]
+      {low:touchPreferred() ? 950000 : 1250000, medium:1900000, high:3200000}[q]
     this.renderer.setPixelRatio(Math.min(maxDpr[q], devicePixelRatio,Math.sqrt(area / (w*h))))
     this.renderer.setSize(w,h,false)
     this.lens.aspect = this.camera.aspect = w/h

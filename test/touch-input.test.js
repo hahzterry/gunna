@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { TouchPointers } from '../src/touch-input.js'
+import { arenas, districts, campaign, trainingName } from '../src/levels.js'
+test('movement, look, fire and crouch have separate pointer owners',()=>{
+ const p=new TouchPointers()
+ assert(p.begin(1,'move',10,10))
+ assert(p.begin(2,'look',160,50))
+ assert(p.begin(3,'fire',300,300))
+ assert(p.begin(4,'crouch',280,300))
+ assert(!p.begin(5,'move',30,30))
+ assert.deepEqual(p.move(1,10,-30,34),{action:'move',x:0,z:1})
+ assert.deepEqual(p.move(2,168,46),{action:'look',dx:8,dy:-4})
+ assert.deepEqual(p.move(2,170,40),{action:'look',dx:2,dy:-6})
+ p.end(2)
+ assert(p.hasAction('move'))
+ assert(p.hasAction('fire'))
+ assert(p.hasAction('crouch'))
+ p.end(3)
+ assert(!p.hasAction('fire'))
+ assert(p.hasAction('move'))
+ p.clear()
+ assert(!p.hasAction('move'))
+ assert(!p.hasAction('crouch'))
+})
+test('stick dead zone and saturated diagonal movement',()=>{
+ const p=new TouchPointers()
+ p.begin(1,'move',50,50)
+ const center=p.move(1,51,51,34)
+ assert.equal(center.x,0)
+ assert.equal(Math.abs(center.z),0)
+ const corner=p.move(1,150,-50,34)
+ assert(Math.abs(Math.hypot(corner.x,corner.z)-1)<1e-12)
+})
+test('all nine fictional ATL labels retain existing three-level map indices',()=>{
+ assert.equal(arenas.length,9)
+ assert.equal(districts.length,9)
+ assert.equal(new Set(arenas).size,9)
+ assert.equal(campaign.reduce((sum,levels)=>sum+levels.length,0),27)
+ assert(trainingName.startsWith('ATL'))
+})

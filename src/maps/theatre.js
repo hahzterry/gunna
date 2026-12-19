@@ -291,9 +291,9 @@ function harbour(group,x,y,z,w,h,poster=false) {
     c.fillStyle=light
     c.textAlign='center'
     c.font='bold 97px serif'
-    c.fillText('LOW TIDE',360,174,636)
+    c.fillText('ATL AFTER HOURS',360,174,636)
     c.font='bold 32px sans-serif'
-    c.fillText('A T L A S    P L A Y H O U S E',360,62)
+    c.fillText('E A S T  A T L   S T A G E',360,62)
     c.fillText('15   —   29     /     NOVEMBER',360,H-95)
     c.strokeStyle=brass
     c.lineWidth=9

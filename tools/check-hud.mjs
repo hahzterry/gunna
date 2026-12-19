@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 
 const { chromium }=createRequire(import.meta.url)('playwright')
-const html=await readFile(new URL('../dist/Last-Shot.html',import.meta.url),'utf8')
+const html=await readFile(new URL('../dist/InkShot.html',import.meta.url),'utf8')
 const executablePath=process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)
 const browser=await chromium.launch({executablePath})
 try {

@@ -119,7 +119,7 @@ export function print(parent,b,x,top,z,w,h,yaw,ceiling,bank) {
   }
   c.fillStyle=warm?'#203b50':'#faf1d9'
   c.font='bold 41px sans-serif'
-  c.fillText(bank?(warm?'NORTHBANK':'CITY FUND'):(warm?'VENTRA':'EXHIBITION'),29,72)
+  c.fillText(bank?(warm?'BUCKHEAD':'CITY FUND'):(warm?'ATL TOWER':'EXHIBITION'),29,72)
   c.font='24px sans-serif'
   c.fillText(bank?(warm?'OUR CITY   /   SINCE 1928':'LOCAL BUSINESS GRANTS'):(warm?'DESIGN WEEK    05 – 09':'STUDIO TOURS   /   27'),29,110)
   c.fillStyle='#fff9df'

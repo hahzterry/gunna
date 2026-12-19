@@ -25,10 +25,10 @@ const { quality, local } = values
 if (!['high','medium','low','auto'].includes(quality)) throw Error('Unknown graphics quality')
 const root = fileURLToPath(new URL('../', import.meta.url))
 const reference = 'docs/art/rooftop-red-ink.png'
-const html = join(root, 'dist/Last-Shot.html')
+const html = join(root, 'dist/InkShot.html')
 if (local && !existsSync(html)) throw Error('Run npm run package before using --local')
 const date = new Date().toISOString().replaceAll(':','-')
-const source = local ? 'http://localhost/Last-Shot.html' : 'https://cktang88.github.io/super-shot/?compare=' + date
+const source = local ? 'http://localhost/InkShot.html' : 'https://inkshot.fun/?compare=' + date
 const out = values.out ? resolve(values.out) : join(root,'.playwright/compare-art',(local ? 'local-' : 'live-') + date)
 const viewport = { width: 960, height: 540 }
 const sha256 = data => createHash('sha256').update(data).digest('hex')

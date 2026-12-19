@@ -363,10 +363,10 @@ function concourse(b,panels,ctx) {
       ctx.fillRect(0,6,256,4)
       ctx.save()
       ctx.scale(1,i===10?3.35:2.8)
-      text(ctx,['Canal News','Transfers','Tickets','Staff only'][i===15?3:i-8],31,128,i===10?20:24,'#eff1ec')
+      text(ctx,['ATL News','Transfers','Tickets','Staff only'][i===15?3:i-8],31,128,i===10?20:24,'#eff1ec')
       ctx.restore()
     }else if(i===11){
-      text(ctx,'CANAL ST',36,128,65,lit)
+      text(ctx,'FIVE POINTS',36,128,65,lit)
     }else if(i===12) {
       ctx.fillStyle='#b69b72'
       ctx.fillRect(3,4,250,120)
@@ -465,7 +465,7 @@ function concourse(b,panels,ctx) {
 function boards(group,b) {
   const c=paper(1024,512)
   const panels=new Panels()
-  for (const [i,label] of ['ASTORIA','FOREST HILLS','BROADWAY','Exit  /  Canal St'].entries()) {
+  for (const [i,label] of ['ASTORIA','FOREST HILLS','BROADWAY','Exit  /  Five Points'].entries()) {
     c.save()
     c.translate(i*256,0)
     const background=i===2?'#dfac50':'#142834'
@@ -534,7 +534,7 @@ function boards(group,b) {
     c.fillStyle='#172c4366'
     c.fillRect(0,0,144,128)
     text(c,['BAKERY','TEA CO.','VINYL'][i],30,10,51,'#fcf8e0','left')
-    text(c,['Bowery & Canal','Open until 10pm','7  /  Delancey St'][i],14,10,83,'#fcf8e0','left')
+    text(c,['Downtown ATL','Open until 10pm','Five Points'][i],14,10,83,'#fcf8e0','left')
     c.restore()
   }
   for (const s of sides) for (const z of [-14.7,14.7]) {
@@ -842,7 +842,7 @@ function atlas(rand) {
         ctx.fillRect(22,99,468,83)
         ctx.fillStyle='#edf3f1'
         ctx.fillRect(22,104,468,3)
-        text(ctx,'Canal St',62,256,145)
+        text(ctx,'Five Points',62,256,145)
         ctx.restore()
       }
       if(i===3) graffiti(ctx,rand,36,354,425)
@@ -1320,7 +1320,7 @@ export function build(scene) {
   lightStrips(group)
   routeSign(group,b,{x:0,y:6.99,z:1.63,width:6.76,label:'Uptown & Queens',lines:'NQR'})
   routeSign(group,b,{x:0,y:6.65,z:-17.36,width:4.98,label:'Broadway Express',lines:'NQ'})
-  routeSign(group,b,{x:0,y:4.49,z:18.86,width:4.94,label:'Exit to Canal St',lines:'',reverse:true})
+  routeSign(group,b,{x:0,y:4.49,z:18.86,width:4.94,label:'Exit to Five Points',lines:'',reverse:true})
   paintSteel(b,group,patina())
   panels.mesh(group,skins)
   trains(group,animate)

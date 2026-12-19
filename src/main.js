@@ -33,7 +33,8 @@ import { objectProfiles } from './objects.js'
 import { events, eventOdds } from './events.js'
 import { gear, guardCooldown, waveSize } from './game.js'
 import { itinerary, tutorial } from './itinerary.js'
-import { arenas, loadouts, campaign } from './levels.js'
+import { arenas, districts, trainingName, loadouts, campaign } from './levels.js'
+import { TouchPointers, touchPreferred } from './touch-input.js'
 import { fallDuration,resetDuration } from './fall.js'
 import { View } from './view.js'
 import { clamp } from './space.js'
@@ -42,7 +43,8 @@ const audio = new Soundscape()
 const canvas = $('#world')
 const panel = $('#panel')
 const body = document.body
-const touch = matchMedia('(pointer:coarse)').matches
+const touch = touchPreferred()
+body.dataset.input = touch ? 'touch' : 'desktop'
 const posters = ["/arena-0.webp","/arena-1.webp","/arena-2.webp","/arena-3.webp","/arena-4.webp","/arena-5.webp","/arena-6.webp","/arena-7.webp","/arena-8.webp"]
 const load = () => {
   try { return JSON.parse(localStorage.getItem('last-shot')) ?? {} }
@@ -78,12 +80,13 @@ let tape, playback, endHold=0,cutTime=0
 let game,title,last = 0, focus = -1, locked = false
 let blueHintEnd = 0, messageEnd = 0, noticeEnd = 0, damage = 0, hit = 0
 const keys = new Set()
-const touches = new Map()
+const touches = new TouchPointers()
 const input = { x:0,z:0,fire:false,crouch:false }
 let dragX=0,dragZ=0
 const resetInput = () => {
   keys.clear()
   touches.clear()
+  $$('#touch button.is-held').forEach(button=>button.classList.remove('is-held'))
   dragX = dragZ = input.x = input.z = 0
   input.fire = input.crouch = false
   $('#stick div').style.translate = '0 0'
@@ -107,7 +110,7 @@ function rewardCard() {
     '<button data-act="collect">Collect '+label+' ›</button>')+
     '<small>'+progress()+'</small><p>12% chance of gold gear on replays here and in earlier missions.</p></div>'
 }
-const locationName=()=>level===tutorial?'Rehearsal':arenas[level]
+const locationName=()=>level===tutorial?trainingName:arenas[level]
 const primary = (id,text) => `<button class="action primary" data-act="${id}">${icon('play')}${text}${icon('go')}</button>`
 const action = (id,text) => `<button class="action" data-act="${id}">${text}</button>`
 const heading = title => `<button class="back" data-act="back">${icon('back')} Back</button><h2>${title}</h2>`
@@ -158,18 +161,18 @@ function show(name) {
         <button data-act="endless" aria-pressed="${endless}">Endless</button></div>`
       const levels = endless ? '' : '<div class="row levels" aria-label="Level">'+campaign[0].map((_,i)=>
         `<button data-act="stage" data-stage="${i}" aria-pressed="${stage===i}">Level ${i+1}</button>`).join('')+'</div>'
-      html = heading('Locations')+'<button class="practice" data-act="tutorial">↻ Tutorial</button>'+`<div class="options">${modes}${levels}</div>${endless?"":"<div class=roster>"+progress()+"</div>"}<div id="stages">${itinerary.map((i,n)=>{
+      html = heading('Atlanta locations')+'<button class="practice" data-act="tutorial">↻ Tutorial</button>'+`<div class="options">${modes}${levels}</div>${endless?"":"<div class=roster>"+progress()+"</div>"}<p class="city-note">Nine fictional arenas inspired by Atlanta neighborhoods. Explore ATL After Hours.</p><div id="stages">${itinerary.map((i,n)=>{
         const a=arenas[i], boss=!endless && bossFor(i,stage,settings.run.order)
         const key = rankKey(i,endless,settings.difficulty)
         const best = settings.scores[key]
         const count = campaign[i][endless?0:stage].waves.reduce((n,w)=>n+waveSize(w.length,settings.difficulty),0)
         const caption = endless ? gear[loadouts[i]].name : count+(settings.events?' base enemies':' enemies')
-        return `<button data-act="level" data-level="${i}"><img src="${posters[i]}" alt="">${boss?`<em class="finale">${settings.run.beaten.includes(boss)?"✓ ":""}${bosses[boss].name}</em>`:""}<span><small>0${n+1}</small>${a}${settings.clears[key]?'<b aria-label="Cleared">✓</b>':''}</span><small>${caption}${best?'  /  Best '+fmt(best):endless?'  /  Start':'  /  '+gear[loadouts[i]].name}</small></button>`
+        return `<button data-act="level" data-level="${i}"><img src="${posters[i]}" alt="">${boss?`<em class="finale">${settings.run.beaten.includes(boss)?"✓ ":""}${bosses[boss].name}</em>`:""}<span><small>0${n+1}</small>${a}${settings.clears[key]?'<b aria-label="Cleared">✓</b>':''}</span><small class="district">${districts[i]}</small><small>${caption}${best?'  /  Best '+fmt(best):endless?'  /  Start':'  /  '+gear[loadouts[i]].name}</small></button>`
       }).join('')}</div><p>${settings.events?eventOdds(endless?0:stage,settings.difficulty)[0]+'% chance of a global event. ':''}${endless?'Survive escalating waves. Recover one life every three waves.':(shuffle?'Random entrances, roles and timing. ':'Three waves per level. ')+(stage?'Black suits have permanent armor. Only the head and exposed white shirt are vulnerable.':'Visit every location before the next level begins.')}</p>`
       break
     }
     case 'controls': {
-      const binds = touch ? [['Left stick','Move'],['Swipe','Look'],['Fire','Fire or strike'],['Toss','Throw item'],['Grab','Take or disarm'],['Parry','Punch or reflect'],['Kick','Kick or break glass'],['Dash','Dodge'],['Jump','Vault cover']] :
+      const binds = touch ? [['Left stick','Move'],['Swipe open area','Look (or drag Fire)'],['Fire','Fire or strike'],['Toss','Throw item'],['Grab','Take or disarm'],['Parry','Punch or reflect'],['Kick','Kick or break glass'],['Dash','Dodge'],['Jump','Vault cover'],['Duck','Hold to crouch'],['Pause','Pause or restart']] :
         [['W A S D','Move'],['Mouse','Look'],['Left click','Fire or strike'],['Q / RMB','Throw item'],['V','Kick or break glass'],['E','Take or disarm'],['F','Punch or reflect'],['Shift','Dash'],['Space','Jump'],['C','Crouch'],['R','Retry'],['Esc','Pause'],['↑ ↓ ← →','Keyboard aim']]
       html = heading('How to play')+`<p>Stand still to slow time. Lead moving targets and parry red shots. No reloads. Move close to catch an item in midair.</p>
         <div id="binds">${binds.map(([k,v])=>`<div><kbd>${k}</kbd>${v}</div>`).join('')}</div>
@@ -206,8 +209,8 @@ function show(name) {
     case 'lost': {
       const won = name==='won'
       if(level===tutorial) {
-        html='<small>Rehearsal  /  Tutorial</small><h2>Scene complete</h2><p>Move to speed up time. Stand still to plan. In the city, ammo is limited. Take a replacement when you run out.</p>'+
-          primary('next','Start Rooftop')+action('retry','Practice again')+action('home','Main menu')
+        html='<small>ATL Training Studio  /  Tutorial</small><h2>Scene complete</h2><p>Move to speed up time. Stand still to plan. In the city, ammo is limited. Take a replacement when you run out.</p>'+
+          primary('next','Start Midtown Rooftops')+action('retry','Practice again')+action('home','Main menu')
         break
       }
       const stop=next()
@@ -467,9 +470,9 @@ function start(retry=false,repeat=false) {
       $('#modifiers').innerHTML=game.events.map(id=>`<span>${events[id].name}</span>`).join('')
       $('#dash').hidden=!!game.rules.noDash
       if(touch) {
-        for (const id of ['kick','punch','throw','dash','take','jump']) {
+        for (const id of ['kick','punch','throw','dash','take','jump','crouch']) {
           const hide=game.map.tutorial || (id==="dash" ? game.rules.noDash :
-            id==="jump" ? false : game.rules.handsOff)
+            (id==="jump" || id==="crouch") ? false : game.rules.handsOff)
           $('[data-touch='+id+']').hidden=!!hide
         }
       }
@@ -619,8 +622,9 @@ function updateHud(dt,target) {
         if (below<.84*innerHeight && below>top) y=below
       }
     }
-    const inControls = touch && y > innerHeight*.76-180 && y < innerHeight*.77+18
-    const right = (inControls ? innerWidth*.96-190 : innerWidth)-margin
+    const padTop = touch ? $('#action-pad').getBoundingClientRect().top : innerHeight
+    if(touch) y=Math.min(y,Math.max(innerHeight*.43,padTop-22))
+    const right = innerWidth-margin
     let x = (el.x*.5+.5)*innerWidth
     // Leave the airborne object and the silhouette behind it unobstructed.
     if (target.action==='Catch') {
@@ -647,7 +651,7 @@ function updateHud(dt,target) {
   let tip = ''
   if(g.map.tutorial) {
     if(g.kills) tip=''
-    else if(g.warnings.length) tip=touch?'Drag left to move · Swipe right to look':'WASD to move  ·  Mouse to look'
+    else if(g.warnings.length) tip=touch?'Left stick to move · Swipe open area to look':'WASD to move  ·  Mouse to look'
     else if(g.bolts.length) tip='Move to speed up time  ·  Stop to slow it down'
     else if(kind==='fists') tip=touch?'Get close and tap Punch':'Get close and click to punch'
     else tip=touch?'Aim at the red suit  ·  Tap Fire':'Aim at the red suit  ·  Click to fire'
@@ -784,7 +788,7 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('keyup',e=>{
   keys.delete(e.code)
-  if (e.code==='Enter') input.fire=false
+  if (e.code==='Enter' && !touches.hasAction('fire')) input.fire=false
 })
 window.addEventListener('blur',pause)
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) pause() })
@@ -802,11 +806,11 @@ document.addEventListener('pointerlockchange',()=>{
 })
 canvas.addEventListener('contextmenu',e=>e.preventDefault())
 canvas.addEventListener('mousedown',e=>{
-  if (mode!=='play') return
+  if (mode!=='play' || touch) return
   if (!locked) lock()
   command(e.button===0?'fire':e.button===2?'throw':'punch')
 })
-window.addEventListener('mouseup',e=>{ if(!e.button) input.fire=false })
+window.addEventListener('mouseup',e=>{ if(!e.button && !touches.hasAction('fire')) input.fire=false })
 document.addEventListener('mousemove',e=>{
   if (mode==='play' && !touch && (locked || e.target===canvas) && Math.abs(e.movementX)<600)
     aim(e.movementX,e.movementY)
@@ -819,31 +823,34 @@ $('#intro button').addEventListener('click',()=>{
 })
 const controls = $('#touch')
 controls.addEventListener('pointerdown',e=>{
+  if(mode!=='play') return
   e.preventDefault()
+  const button = e.target.closest('[data-touch]')
+  const action = button?.dataset.touch || (e.target.closest('#stick')?'move':'look')
+  if (!touches.begin(e.pointerId,action,e.clientX,e.clientY)) return
   controls.setPointerCapture(e.pointerId)
-  const action = e.target.dataset.touch || (e.target.closest('#stick')?'move':'look')
-  touches.set(e.pointerId,{x:e.clientX,y:e.clientY,action})
+  button?.classList.add('is-held')
+  // Apply movement before dashing, including when the frame loop is busy.
+  if (action==='dash') { input.x=axis('KeyD','KeyA')+dragX;input.z=axis('KeyW','KeyS')+dragZ }
   command(action)
 })
 controls.addEventListener('pointermove',e=>{
-  const point = touches.get(e.pointerId)
-  if (!point || mode!=='play') return
-  const dx=e.clientX-point.x,dy=e.clientY-point.y
-  if(point.action==='look' || point.action==='fire') {
-    aim(dx,dy)
-    point.x=e.clientX
-    point.y=e.clientY
-  } else if(point.action==='move') {
-    const dist = Math.max(34,Math.hypot(dx,dy))
-    dragX=dx/dist;dragZ=-dy/dist
-    $('#stick div').style.translate = dragX*30+'px '+-dragZ*30+'px'
+  if (mode!=='play') return
+  const movement=touches.move(e.pointerId,e.clientX,e.clientY,$('#stick').clientWidth*.36)
+  if (!movement) return
+  if (movement.action==='look' || movement.action==='fire') aim(movement.dx,movement.dy)
+  if (movement.action==='move') {
+    dragX=movement.x;dragZ=movement.z
+    const radius=$('#stick').clientWidth*.31
+    $('#stick div').style.translate=dragX*radius+'px '+-dragZ*radius+'px'
   }
 })
 for (const kind of ['pointerup','pointercancel','lostpointercapture']) controls.addEventListener(kind,e=>{
-  const point=touches.get(e.pointerId)
-  if (point?.action==='fire') input.fire=false
-  if (point?.action==='move') { dragX=dragZ=0;$('#stick div').style.translate='0 0' }
-  touches.delete(e.pointerId)
+  const point=touches.end(e.pointerId)
+  if (!point) return
+  if (point.action==='fire' && !touches.hasAction('fire') && !keys.has('Enter')) input.fire=false
+  if (point.action==='move') { dragX=dragZ=0;$('#stick div').style.translate='0 0' }
+  if (!touches.hasAction(point.action)) $(`[data-touch="${point.action}"]`)?.classList.remove('is-held')
 })
 const axis = (a,b) => Number(keys.has(a))-Number(keys.has(b))
 function frame(now) {
@@ -901,7 +908,7 @@ function frame(now) {
     } else {
       input.x=axis('KeyD','KeyA')+dragX
       input.z=axis('KeyW','KeyS')+dragZ
-      input.crouch=keys.has('KeyC')
+      input.crouch=keys.has('KeyC') || touches.hasAction('crouch')
       const turnX=axis('ArrowRight','ArrowLeft'),turnY=axis('ArrowDown','ArrowUp')
       if(turnX || turnY) tape.apply(game,'look',turnX*dt*1.9,turnY*dt*1.34)
       // Record the unclamped clock for entrance cues on slower displays.

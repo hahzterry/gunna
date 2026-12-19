@@ -1,3 +1,4 @@
+import { touchPreferred } from './touch-input.js'
 import * as T from 'three/webgpu'
 import { normalView, mix, smoothstep, vec3 } from 'three/tsl'
 import { Masonry, randomGenerator, panorama, palettes } from './arena.js'
@@ -263,7 +264,7 @@ export class Title {
 
   resize() {
     const w=innerWidth, h=innerHeight
-    const cap=this.software ? 1152000 : 3200000
+    const cap=this.software || touchPreferred() ? 1152000 : 3200000
     this.renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.25),Math.sqrt(cap/(w*h))))
     this.renderer.setSize(w,h,false)
     const aspect=w/h, portrait=aspect<=1

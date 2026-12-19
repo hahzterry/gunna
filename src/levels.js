@@ -18,7 +18,10 @@ import { stageEntrances } from './entrances.js'
 
 const interiors = [glasshouse,bank,terminus,sleeper,baths,theatre]
 const sections=[nightMail,steamHouse,backstage]
-export const arenas = ['Rooftop','High Line','The Works','Headquarters','Northbank','Canal Street','Night Mail','Steam House','Backstage']
+// Keep the original map indices and saved-score keys; these are fictional ATL-inspired names.
+export const arenas = ['Midtown Rooftops','BeltLine Skywalk','Westside Works','Downtown Tower','Buckhead Exchange','Five Points Hub','Southside Night Rail','Old Fourth Ward','East Atlanta Soundstage']
+export const districts = ['Midtown • Skyline','Eastside • Elevated walk','Westside • Industrial lofts','Downtown • High-rise','Buckhead • Financial quarter','Five Points • Transit','Southside • Night train','Old Fourth Ward • Historic brick','East Atlanta • Arts district']
+export const trainingName = 'ATL Training Studio'
 export const loadouts = ['pulse','stream','scatter','lance','pulse','stream','pulse','stream','scatter']
 export const campaign = [...rooftops,...interiors.map(x => x.map)].map((map,i) => {
   const routes=i===0 ? [airEntry,...outdoorEntries[0]] : outdoorEntries[i] ?? interiors[i-3].entries

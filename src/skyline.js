@@ -165,16 +165,23 @@ export function spire(b,scale=1) {
       }
     })
   }
-  tier(-20,3.75,8.44,11)
-  tier(3.75,6.45,6.98,9)
-  tier(6.45,9.72,5.76,7)
-  tier(9.72,11.57,3.93,5)
-  tier(11.57,12.6,2.7,3)
-  box(0,14.27,0,1.38,3.34,1.38,'#b5b5b5')
-  box(0,13.37,0,1.98,1.54,1.98,'#989898')
-  box(0,14.04,0,2.14,.18,2.14,'#dfdfdf')
-  box(0,15.85,0,1.36,.21,1.36,'#eeeeee')
-  box(0,16.21,0,.84,.62,.84,'#777777')
-  box(0,17.26,0,.44,1.59,.44,'#dfdfdf')
-  box(0,19.88,0,.24,3.74,.24,'#e9e9e9')
+  // An original pointed-crown skyline silhouette inspired by Atlanta's
+  // skyline, rather than a reproduction of any real tower.
+  tier(-20,9.7,7.7,10)
+  tier(9.7,11.3,6.95,9)
+  const crownBase=11.3, crownTop=19.2, half=3.475
+  for(let side=0;side<4;side++) b.at(0,0,0,side*PI/2,()=>{
+    const p=(x,y,z)=>[x*scale,y*scale,z*scale]
+    const lo=p(-half,crownBase,half), hi=p(half,crownBase,half), tip=p(0,crownTop,0)
+    b.face([lo,hi,tip],side%2?'#929292':'#d6d6d6',1,.88)
+    // Narrow structural-looking stripes are graphic details, not accessways.
+    for(let i=1;i<=5;i++){
+      const t=i/6, h=crownBase+(crownTop-crownBase)*t, r=half*(1-t)
+      const y2=h+.10, r2=half*(1-(y2-crownBase)/(crownTop-crownBase))
+      b.face([p(-r,h,r+.025),p(r,h,r+.025),p(r2,y2,r2+.025),p(-r2,y2,r2+.025)],'#eeeeee',1,.95)
+    }
+    b.face([p(-.055,crownBase,half+.04),p(.055,crownBase,half+.04),tip],'#505050')
+  })
+  box(0,19.65,0,.25,.95,.25,'#dedede')
+  box(0,20.95,0,.12,1.65,.12,'#eeeeee')
 }

@@ -1,3 +1,12 @@
+# INKSHOT.FUN — ATL After Hours
+
+Mobile-first, fictional Atlanta-inspired adaptation of the supplied Last Shot game.
+See [ATL-MOBILE-UPGRADE.md](ATL-MOBILE-UPGRADE.md) for controls, localized maps,
+Vercel deployment and verification. The original source documentation follows for
+attribution and gameplay reference.
+
+---
+
 # Last Shot
 
 **[Play in your browser](https://cktang88.github.io/super-shot/)** · [Controls](#controls) · [Compendium](#compendium) · [Locations and modes](#locations-and-modes) · [Minibosses](#minibosses) · [Global events](#global-events) · [Graphics and sound](#graphics-and-sound) · [Soundtrack](#soundtrack) · [Run locally](#run-locally)
@@ -242,7 +251,7 @@ Open [localhost on port 3000](http://localhost:3000/).
 | `npm test` | Checks simulation, campaign clears, motion, framing, weather and replays |
 | `npm run build` | Replaces `dist/` with the static site |
 | `npm run preview` | Serves the built site locally |
-| `npm run package` | Creates `dist/pages/` for hosting with on-demand music and `dist/Last-Shot.html` for offline play with all music, fonts and license notices embedded |
+| `npm run package` | Creates `dist/pages/` for hosting with on-demand music and `dist/InkShot.html` for offline play with all music, fonts and license notices embedded |
 | `node tools/check-hud.mjs` | Checks the packaged boss HUD against touch controls at eight phone sizes. Requires Playwright and Chromium. |
 
 ## Development and references

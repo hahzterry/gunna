@@ -146,7 +146,7 @@ function shell(b,group) {
     sign(group,z>0?'01   DINER':'02   SLEEPER',.52,2.425,z-.684,1.241,.217,pi)
   }
   b.wood.box(0,1.295,24.1,4.255,2.59,.198,oak)
-  sign(group,'NIGHT MAIL',0,1.975,23.992,1.52,.298,pi)
+  sign(group,'ATL NIGHT RAIL',0,1.975,23.992,1.52,.298,pi)
 }
 
 function cart(b,x,z,w,d,h) {

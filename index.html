@@ -2,22 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffeacd">
-  <title>Last Shot</title>
-  <link rel="icon" href="/last.svg" type="image/svg+xml">
+  <title>INKSHOT.FUN — ATL After Hours | Atlanta-Inspired Action Game</title>
+  <meta name="description" content="Explore nine fictional Atlanta-inspired arenas in InkShot.fun, a time-bending action game with mobile touch controls and 27 campaign levels.">
+  <meta property="og:title" content="INKSHOT.FUN — ATL After Hours">
+  <meta property="og:description" content="Nine Atlanta-inspired arenas. Stand still. Time slows. Play on mobile or desktop.">
+  <meta property="og:site_name" content="INKSHOT.FUN">
+  <link rel="icon" href="/inkshot.png" type="image/png">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body data-mode="menu">
-  <canvas id="world" tabindex="-1" aria-label="Last Shot arena"></canvas>
+  <canvas id="world" tabindex="-1" aria-label="InkShot.fun fictional Atlanta arena"></canvas>
   <div id="art"></div>
   <main id="home">
-    <header><h1><img src="/title.svg" alt="Last Shot" draggable="false"></h1>
-      <div id="strap">Time moves with you</div>
+    <header><div class="brand-kicker">ATL AFTER HOURS</div><h1 class="wordmark">INKSHOT<span>.FUN</span></h1>
+      <div id="strap">Stand still. Time slows.</div>
     </header>
     <nav id="menu" aria-label="Main menu">
       <button data-act="play" class="primary"><i data-icon="play"></i>Play<i data-icon="go"></i></button>
-      <button data-act="arenas"><i data-icon="layers"></i>Locations</button>
+      <button data-act="arenas"><i data-icon="layers"></i>Atlanta locations</button>
       <button data-act="controls"><i data-icon="pad"></i>How to play</button>
       <button data-act="compendium"><i data-icon="book"></i>Compendium</button>
       <button data-act="soundtrack"><i data-icon="record"></i>Soundtrack</button>
@@ -28,7 +32,7 @@
     <button id="mute" data-act="mute" aria-label="Mute audio" title="Mute audio"><i data-icon="sound"></i></button>
     <button id="expand" data-act="expand" aria-label="Enter fullscreen" title="Fullscreen"><i data-icon="expand"></i></button>
   </div>
-  <footer><div id="hints"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>↵</kbd> Select</div><span>Red ink</span></footer>
+  <footer><div id="hints"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>↵</kbd> Select</div><span>ATL · Fictional city</span></footer>
   <div id="hud" hidden>
     <div id="vignette"></div><div id="damage"></div>
     <div id="arenaInfo"><span id="place"></span><div id="wave"></div><div id="modifiers"></div></div>
@@ -44,11 +48,13 @@
     <div id="dodge" hidden>Dodge</div>
     <div id="toast"></div><div id="notice"></div><div id="tip"></div>
     <div id="discovery" role="status" hidden></div>
-    <div id="touch"><div id="stick"><div></div></div>
-      <button data-touch="fire">Fire</button><button data-touch="take">Grab</button>
-      <button data-touch="throw">Toss</button><button data-touch="punch">Parry</button>
-      <button data-touch="dash">Dash</button><button data-touch="jump">Jump</button>
-      <button data-touch="kick">Kick</button>
+    <div id="touch" aria-label="Touch controls">
+      <div id="stick" role="presentation"><div></div><span>MOVE</span></div>
+      <div id="action-pad" aria-label="Action buttons">
+        <button data-touch="punch">Parry</button><button data-touch="kick">Kick</button><button data-touch="throw">Toss</button>
+        <button data-touch="dash">Dash</button><button data-touch="jump">Jump</button><button data-touch="take">Grab</button>
+        <button data-touch="crouch" aria-label="Hold to crouch">Duck</button><button data-touch="fire">Fire</button>
+      </div>
       <button data-touch="pause" aria-label="Pause"></button>
     </div>
   </div>

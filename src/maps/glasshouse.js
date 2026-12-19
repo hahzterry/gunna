@@ -482,7 +482,7 @@ function elevators(group,b,side) {
     }
     b.metal.box(0,3.47,.049,9.34,.086,.13,slate)
   })
-  if(front) sign(group,center,6.94,z+.063,yaw,7.5,1.64,'VENTRA','#203754','#e0f7ff',true)
+  if(front) sign(group,center,6.94,z+.063,yaw,7.5,1.64,'ATL TOWER','#203754','#e0f7ff',true)
   sign(group,center,1.57,z-side*.059,yaw,.59,.59,'27','#233c5a','#e2f5ff')
 }
 

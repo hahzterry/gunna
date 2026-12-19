@@ -98,7 +98,7 @@ function sign(group,x,y,z,w,h,words,reverse=false) {
     c.fillText('01',488,555,822)
     c.fillRect(106,976,812,9)
     c.font='bold 74px Arial,sans-serif'
-    c.fillText('R E H E A R S A L',512,1091,812)
+    c.fillText('A T L   S T U D I O',512,1091,812)
   } else {
     c.font='bold '+Math.floor(height*.7)+'px Arial,sans-serif'
     c.fillText(words,512,height*.54,858)

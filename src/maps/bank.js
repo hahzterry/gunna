@@ -309,7 +309,7 @@ function lobby(b,parent) {
       for(const y of [3.6,6.77]) b.box(s*8.5,y,.21,4.6,.125,.083,light)
     }
   })
-  sign(parent,0,8.26,-14.95,0,8.53,1.33,'N O R T H B A N K','#142536','#e9e6da')
+  sign(parent,0,8.26,-14.95,0,8.53,1.33,'B U C K H E A D','#142536','#e9e6da')
   sign(parent,0,3.85,14.95,PI,4.25,.51,'LOBBY     /     EXIT')
   for (const s of sides) {
     sign(parent,s<0?-4.33:privateOffice,s<0?2.481:2.846,-14.97,0,1.67,.32,s<0?'01   PRIVATE':'02   PRIVATE')

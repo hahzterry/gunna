@@ -1,7 +1,7 @@
 import { entries, sections } from './discoveries.js'
 import { bosses } from './bosses.js'
 import { gear } from './game.js'
-import { arenas } from './levels.js'
+import { arenas, trainingName } from './levels.js'
 import { tutorial } from './itinerary.js'
 
 const art = import.meta.glob('./art/compendium/*.webp',{query:'?inline',import:'default',eager:true})
@@ -102,7 +102,7 @@ export function compendium(panel,icon,settings,save,audio) {
     if (!entry.read) { entry.read=true; save() }
     const [tag,description]=notes[id]
     const level=entry.level
-    const where=level===tutorial?'Rehearsal':arenas[level]
+    const where=level===tutorial?trainingName:arenas[level]
     const stat=gear[id]?.speed ? gear[id].ammo+' shots' :
       bosses[id] ? (bosses[id].life ?? 1)+(id==='twins'?' HP each':' HP') :
       names[id] ? (id==='deflector'?'1–2':id==='warden'?2:1)+' HP' :
